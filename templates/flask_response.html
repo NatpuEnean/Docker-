@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- zomato logo in the tab -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Zomato_logo.png/220px-Zomato_logo.png"
+    />
+    <!-- font awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+      integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- poppins font by google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- importing styles.css -->
+    <style rel="stylesheet" href="styles/styles.css">
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .hero-section {
+        background: url(images/heroSectionBackground.png);
+        background-size: cover;
+        background-position: center;
+        color: white;
+        min-height: 60vh;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        padding: 16px 48px;
+      }
+
+      .navbar a {
+        text-decoration: none;
+        color: white;
+      }
+
+      .navbar-menu-container {
+        display: flex;
+        gap: 20px;
+      }
+
+      .navbar-menu-container .user-icon {
+        height: 30px;
+        width: 30px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: solid 1px white;
+        display: none;
+      }
+
+      .hero-section-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        height: calc(60vh - 60px);
+      }
+
+      .hero-section-logo {
+        width: 220px;
+        height: auto;
+      }
+
+      .hero-section-title {
+        font-size: 30px;
+        font-weight: 400;
+        text-align: center;
+      }
+
+      .hero-section-input-container {
+        background-color: white;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
+        gap: 10px;
+        width: 60%;
+        border-radius: 20px;
+        flex-direction: row;
+      }
+
+      .input-container-location,
+      .input-container-search {
+        padding: 5px;
+        border: none;
+        outline: none;
+      }
+
+      .input-container-location {
+        width: 35%;
+        border-right: 1px solid #e0e0e0;
+      }
+
+      .input-container-search {
+        width: 65%;
+      }
+
+      .container {
+        margin: 3rem auto;
+        width: 80%;
+      }
+
+      .we-offer {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .we-offer-card {
+        border-radius: 10px;
+        /* overflow: hidden; */
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .we-offer-card:hover {
+        transform: scale(1.05);
+      }
+
+      .we-offer-card img {
+        width: 100%;
+        border-radius: 10px 10px 0 0;
+        height: 160px;
+        object-fit: cover;
+        object-position: center;
+      }
+      .we-offer-card .we-offer-content {
+        padding: 0.5rem;
+      }
+
+      .we-offer-card .we-offer-content p:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        white-space: nowrap;
+      }
+      .we-offer-container {
+        padding: 10px;
+      }
+
+      .we-offer-container h2 {
+        font-size: 20px;
+        font-weight: 400;
+      }
+
+      .we-offer-container p {
+        font-size: 13px;
+      }
+
+      .collections h1 {
+        font-weight: 600;
+      }
+
+      .collections .sub-heading-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .sub-heading-container span:nth-child(2) {
+        color: #ff7e8b;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .collections-cards-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .collections-cards-container .card {
+        height: 300px;
+        min-width: 240px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card1 {
+        background-image: url(images/collection1.jpg);
+      }
+
+      .card2 {
+        background-image: url(images/collection2.jpg);
+      }
+
+      .card3 {
+        background-image: url(images/collection3.jpg);
+      }
+
+      .card4 {
+        background-image: url(images/collection4.jpg);
+      }
+
+      .overlay {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 10px;
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.05) 50%,
+          rgba(0, 0, 0, 0.05) 100%
+        );
+      }
+
+      .collections-cards-container .card .content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        color: white;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+      }
+
+      .content h4 {
+        letter-spacing: 0.5px;
+        font-weight: 400;
+      }
+
+      .get-the-app {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(255, 251, 247);
+        width: 100%;
+        padding: 3rem 6rem;
+      }
+
+      .get-the-app .semiContainer {
+        width: 60%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .get-the-app .semiContainer .left {
+        flex: 2;
+      }
+
+      .get-the-app .semiContainer .left img {
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .get-the-app .semiContainer .right {
+        flex: 3;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .right h1 {
+        font-weight: 400;
+        font-size: 2rem;
+      }
+
+      .right p {
+        font-size: 0.8rem;
+      }
+
+      .semiContainer .right .radio-button-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .semiContainer .right .radio-button-container div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .semiContainer .right .radio-button-container div input {
+        height: 15px;
+        width: 15px;
+        accent-color: rgb(239, 79, 95);
+      }
+
+      .semiContainer .right .input-container {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .input-container {
+        flex: wrap;
+      }
+
+      .input-container button,
+      .input-container input {
+        padding: 10px 12px;
+      }
+
+      .input-container input {
+        flex: auto;
+        border: 1.5px solid grey;
+        outline: none;
+        border-radius: 5px;
+      }
+
+      .input-container button {
+        border: none;
+        background-color: rgb(239, 79, 95);
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .right .download-app-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .download-app-container h5 {
+        font-weight: 400;
+        color: grey;
+      }
+
+      .download-app-container div {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .download-app-container div img {
+        width: 35%;
+      }
+
+      .footer {
+        width: 100%;
+      }
+
+      .footer-section1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 90%;
+        margin: auto;
+        flex-wrap: wrap;
+        gap: 2.5rem;
+      }
+
+      .footer-section1 img {
+        width: 120px;
+      }
+
+      .section1-buttoncontainer {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .section1-buttoncontainer button {
+        padding: 5px 5px;
+        width: 90px;
+        border: 1px solid grey;
+        background-color: transparent;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .navigation-container {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 90%;
+        margin: auto;
+        gap: 1rem;
+        padding: 3rem 0;
+      }
+
+      .link-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .link-container h5 {
+        font-weight: 500;
+        font-size: 15px;
+        margin-bottom: 5px;
+        letter-spacing: 0.8px;
+      }
+
+      .footer-link {
+        text-decoration: none;
+        color: grey;
+        font-size: 13px;
+        font-weight: 300;
+      }
+
+      .footer-link:hover {
+        color: black;
+      }
+
+      .social-links-container {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .social-links-container button {
+        background-color: black;
+        border: none;
+        width: 25px;
+        height: 25px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .social-links-container button i {
+        color: white;
+        font-size: 13px;
+      }
+
+      .footer-section-logo {
+        width: 100%;
+      }
+
+      .disclaimer {
+        width: 90%;
+        margin: auto;
+        color: grey;
+        font-size: 12px;
+        border-top: 1px solid grey;
+        padding-top: 2rem;
+      }
+
+      @media only screen and (max-width: 900px) {
+        .navigation-container {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .we-offer {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media only screen and (max-width: 600px) {
+        .navigation-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media only screen and (max-width: 450px) {
+        .navigation-container {
+          grid-template-columns: repeat(1, 1fr);
+        }
+
+        .we-offer {
+          grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+      }
+
+      @media only screen and (max-width: 600px) {
+        .navbar-menu-container a {
+          display: none;
+        }
+
+        .navbar-menu-container .user-icon {
+          display: flex;
+        }
+
+        .navbar {
+          padding: 16px 16px;
+        }
+
+        .hero-section {
+          min-height: 80vh;
+        }
+
+        .hero-section-input-container {
+          flex-direction: column;
+          background-color: transparent;
+          width: 100%;
+        }
+
+        .input-container-search,
+        .input-container-location {
+          padding: 15px;
+          border-radius: 10px;
+          width: 95%;
+        }
+
+        .hero-section-container {
+          min-height: calc(80vh - 60px);
+        }
+
+        .hero-section-title {
+          font-size: 20px;
+          width: 95%;
+        }
+      }
+
+      @media only screen and (max-width: 1300px) {
+        .get-the-app .semiContainer .left,
+        .get-the-app .semiContainer .right {
+          flex: 1;
+        }
+
+        .get-the-app .semiContainer {
+          width: 80%;
+        }
+      }
+
+      @media only screen and (max-width: 900px) {
+        .get-the-app {
+          padding: 2rem;
+        }
+
+        .get-the-app .semiContainer {
+          width: 90%;
+        }
+      }
+
+      @media only screen and (max-width: 700px) {
+        .get-the-app {
+          padding: 3rem 0;
+        }
+
+        .get-the-app .input-container {
+          flex-direction: column;
+        }
+
+        .get-the-app .semiContainer {
+          width: 80%;
+          flex-direction: column;
+        }
+      }
+    </style>
+
+    <title>Zomato Clone</title>
+  </head>
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ title }}</title>
+
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+      />
+    </head>
+
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ title }}</title>
+        <link
+          rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}"
+        />
+        <script
+          src="https://kit.fontawesome.com/a076d05399.js"
+          crossorigin="anonymous"
+        ></script>
+      </head>
+      <body>
+        <section class="hero-section">
+          <header>
+            <nav class="navbar">
+              <a href="#">Get the App</a>
+              <div class="navbar-menu-container">
+                <a href="#" class="link">Inventor Relations</a>
+                <a href="#" class="link">Add Restaurant</a>
+                <a href="#" class="link">Login</a>
+                <a href="#" class="link">Sign Up</a>
+                <a href="#" class="user-icon"
+                  ><i class="fa-solid fa-user"></i
+                ></a>
+              </div>
+            </nav>
+          </header>
+
+          <div class="hero-section-container">
+            <img
+              src="{{ url_for('static', filename='images/heroSectionLogo.png') }}"
+              alt="Zomato Logo"
+              class="hero-section-logo"
+            />
+            <h1 class="hero-section-title">
+              Discover the Best Food and Drinks in Bhubaneswar, Odisha
+            </h1>
+            <div class="hero-section-input-container">
+              <input
+                class="input-container-location"
+                type="text"
+                placeholder="KIIT University 751024 Campus 3"
+              />
+              <input
+                class="input-container-search"
+                type="text"
+                placeholder="Search for a restaurant, cuisine or a dish"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="container we-offer">
+          <div class="we-offer-card">
+            <img
+              src="{{ url_for('static', filename='images/item1.png') }}"
+              alt=""
+            />
+            <div class="we-offer-content">
+              <h2>Order Online</h2>
+              <p>Stay home and order to your doorstep</p>
+            </div>
+          </div>
+
+          <div class="we-offer-card">
+            <img
+              src="{{ url_for('static', filename='images/item2.png') }}"
+              alt=""
+            />
+            <div class="we-offer-content">
+              <h2>Dining</h2>
+              <p>View the City's Favourite Dining Venue</p>
+            </div>
+          </div>
+
+          <div class="we-offer-card">
+            <img
+              src="{{ url_for('static', filename='images/item3.png') }}"
+              alt=""
+            />
+            <div class="we-offer-content">
+              <h2>NightLife and Clubs</h2>
+              <p>Explore the city's top nightlife outlet</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container collections">
+          <h1>Collections</h1>
+          <div class="sub-heading-container">
+            <span>
+              Explore curated lists of top restaurants, cafes, pubs and bars in
+              Bhubaneswar India, based on trends
+            </span>
+            <span>All collections in Bhubaneswar Odisha</span>
+          </div>
+
+          <!-- ✅ Added inline Flask image URLs -->
+          <div class="collections-cards-container">
+            <div
+              class="card card1"
+              style="background-image: url('{{ url_for('static', filename='images/card1.jpg') }}');"
+            >
+              <div class="overlay"></div>
+              <div class="content">
+                <h4>Live Cricket Screening</h4>
+                <span>58 Places</span>
+              </div>
+            </div>
+
+            <div
+              class="card card2"
+              style="background-image: url('{{ url_for('static', filename='images/card2.jpg') }}');"
+            >
+              <div class="overlay"></div>
+              <div class="content">
+                <h4>Ramadan Special</h4>
+                <span>43 Places</span>
+              </div>
+            </div>
+
+            <div
+              class="card card3"
+              style="background-image: url('{{ url_for('static', filename='images/card3.jpg') }}');"
+            >
+              <div class="overlay"></div>
+              <div class="content">
+                <h4>Newly Opened</h4>
+                <span>75 Places</span>
+              </div>
+            </div>
+
+            <div
+              class="card card4"
+              style="background-image: url('{{ url_for('static', filename='images/card4.jpg') }}');"
+            >
+              <div class="overlay"></div>
+              <div class="content">
+                <h4>Trending this week</h4>
+                <span>11 Places</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container get-the-app">
+          <div class="semiContainer">
+            <div class="left">
+              <img
+                src="{{ url_for('static', filename='images/mobileBanner.png') }}"
+                alt=""
+              />
+            </div>
+            <div class="right">
+              <h1>Get the Zomato App</h1>
+              <p>
+                We will send you a link. Open it on your phone to download the
+                app.
+              </p>
+              <div class="radio-button-container">
+                <div>
+                  <input type="radio" id="email" name="download-app" /><label
+                    for="email"
+                    >Email</label
+                  >
+                </div>
+                <div>
+                  <input type="radio" id="phone" name="download-app" /><label
+                    for="phone"
+                    >Phone</label
+                  >
+                </div>
+              </div>
+              <div class="input-container">
+                <input type="email" placeholder="Email" />
+                <button>Share App Link</button>
+              </div>
+              <div class="download-app-container">
+                <h5>Download App From</h5>
+                <div class="download-app-icons">
+                  <img
+                    src="{{ url_for('static', filename='images/playStore.png') }}"
+                    alt=""
+                  />
+                  <img
+                    src="{{ url_for('static', filename='images/appleStore.png') }}"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="container footer">
+          <div class="footer-section1">
+            <img
+              src="{{ url_for('static', filename='images/logo.png') }}"
+              alt=""
+            />
+            <div class="section1-buttoncontainer">
+              <button>
+                <img
+                  src="https://flagcdn.com/w40/in.png"
+                  alt="indian flag"
+                  style="width: 17px"
+                />India
+              </button>
+              <button><i class="fa fa-globe"></i>English</button>
+            </div>
+          </div>
+
+          <div class="navigation-container">
+            <div class="link-container">
+              <h5>ABOUT ZOMATO</h5>
+              <a href="#" class="footer-link">Who we are</a>
+              <a href="#" class="footer-link">Blogs</a>
+              <a href="#" class="footer-link">Work with us</a>
+              <a href="#" class="footer-link">Investor Relation</a>
+              <a href="#" class="footer-link">Report Fraud</a>
+            </div>
+
+            <div class="link-container">
+              <h5>ZOMAVERSE</h5>
+              <a href="#" class="footer-link">Zomato</a>
+              <a href="#" class="footer-link">Feeding India</a>
+              <a href="#" class="footer-link">Hyperpure</a>
+              <a href="#" class="footer-link">Zomaland</a>
+            </div>
+
+            <div class="link-container">
+              <h5>FOR RESTAURANTS</h5>
+              <a href="#" class="footer-link">Partner With Us</a>
+              <a href="#" class="footer-link">Apps for You</a>
+              <br />
+              <h5>FOR ENTERPRISES</h5>
+              <a href="#" class="footer-link">Zomato For Work</a>
+            </div>
+
+            <div class="link-container">
+              <h5>Learn More</h5>
+              <a href="#" class="footer-link">Privacy</a>
+              <a href="#" class="footer-link">Security</a>
+              <a href="#" class="footer-link">Terms</a>
+              <a href="#" class="footer-link">SiteMap</a>
+            </div>
+
+            <div class="link-container">
+              <h5>SOCIAL LINKS</h5>
+              <div class="social-links-container">
+                <button><i class="fa-brands fa-linkedin-in"></i></button>
+                <button><i class="fa-brands fa-instagram"></i></button>
+                <button><i class="fa-brands fa-twitter"></i></button>
+                <button><i class="fa-brands fa-youtube"></i></button>
+                <button><i class="fa-brands fa-facebook"></i></button>
+              </div>
+              <br />
+              <img
+                src="{{ url_for('static', filename='images/appleStore.png') }}"
+                alt="footer appstore logo"
+                class="footer-section-logos"
+              />
+              <img
+                src="{{ url_for('static', filename='images/playStore.png') }}"
+                alt="footer playstore logo"
+                class="footer-section-logos"
+              />
+            </div>
+          </div>
+
+          <div class="disclaimer">
+            By continuing past this page, you agree to our Terms of Service,
+            Cookie Policy, Privacy Policy and Content Policies. All trademarks
+            are properties of their respective owners. 2008-2023 © Zomato™ Pvt
+            Ltd. All rights reserved.
+          </div>
+        </footer>
+      </body>
+    </html>
+  </html>
+</html>
